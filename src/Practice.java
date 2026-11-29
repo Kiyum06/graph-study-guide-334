@@ -8,6 +8,8 @@ import java.util.Set;
 // for iterative dfs solution
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.Queue;
+
 
 public class Practice {
 
@@ -59,40 +61,73 @@ public class Practice {
   // }
 
 
-  // Iterative DFS
+  // // Iterative DFS
+  // public static int oddVertices(Vertex<Integer> starting) {
+  //     if (starting == null) {
+  //         return 0;
+  //     }
+
+  //     Set<Vertex<Integer>> visited = new HashSet<>();
+  //     Deque<Vertex<Integer>> stack = new ArrayDeque<>();
+
+  //     stack.push(starting);
+  //     int count = 0;
+
+  //     while (!stack.isEmpty()) {
+  //         Vertex<Integer> current = stack.pop();
+
+  //         if (visited.contains(current)) {
+  //             continue;
+  //         }
+
+  //         visited.add(current);
+
+  //         if (current.data % 2 != 0) {
+  //             count++;
+  //         }
+
+  //         for (Vertex<Integer> neighbor : current.neighbors) {
+  //             if (!visited.contains(neighbor)) {
+  //                 stack.push(neighbor);
+  //             }
+  //         }
+  //     }
+
+  //     return count;
+  // }
+
+
+  // Iterative BFS
   public static int oddVertices(Vertex<Integer> starting) {
       if (starting == null) {
           return 0;
       }
 
       Set<Vertex<Integer>> visited = new HashSet<>();
-      Deque<Vertex<Integer>> stack = new ArrayDeque<>();
+      Queue<Vertex<Integer>> queue = new ArrayDeque<>();
 
-      stack.push(starting);
+      queue.add(starting);
+      visited.add(starting);
+
       int count = 0;
 
-      while (!stack.isEmpty()) {
-          Vertex<Integer> current = stack.pop();
-
-          if (visited.contains(current)) {
-              continue;
-          }
-
-          visited.add(current);
+      while (!queue.isEmpty()) {
+          Vertex<Integer> current = queue.remove();
 
           if (current.data % 2 != 0) {
               count++;
           }
 
           for (Vertex<Integer> neighbor : current.neighbors) {
-              if (!visited.contains(neighbor)) {
-                  stack.push(neighbor);
+              if (visited.add(neighbor)) {
+                  queue.add(neighbor);
               }
           }
       }
 
       return count;
   }
+
 
   /**
    * Returns a *sorted* list of all values reachable from the starting vertex (including the starting vertex itself).
@@ -141,7 +176,43 @@ public class Practice {
   // }
 
 
-  // Iterative DFS
+  // // Iterative DFS
+  // public static List<Integer> sortedReachable(Vertex<Integer> starting) {
+  //     List<Integer> result = new ArrayList<>();
+
+  //     if (starting == null) {
+  //         return result;
+  //     }
+
+  //     Set<Vertex<Integer>> visited = new HashSet<>();
+  //     Deque<Vertex<Integer>> stack = new ArrayDeque<>();
+
+  //     stack.push(starting);
+
+  //     while (!stack.isEmpty()) {
+  //         Vertex<Integer> current = stack.pop();
+
+  //         if (visited.contains(current)) {
+  //             continue;
+  //         }
+
+  //         visited.add(current);
+  //         result.add(current.data);
+
+  //         for (Vertex<Integer> neighbor : current.neighbors) {
+  //             if (!visited.contains(neighbor)) {
+  //                 stack.push(neighbor);
+  //             }
+  //         }
+  //     }
+
+  //     Collections.sort(result);
+  //     return result;
+  // }
+
+
+
+  // Iterative BFS
   public static List<Integer> sortedReachable(Vertex<Integer> starting) {
       List<Integer> result = new ArrayList<>();
 
@@ -150,23 +221,19 @@ public class Practice {
       }
 
       Set<Vertex<Integer>> visited = new HashSet<>();
-      Deque<Vertex<Integer>> stack = new ArrayDeque<>();
+      Queue<Vertex<Integer>> queue = new ArrayDeque<>();
 
-      stack.push(starting);
+      queue.add(starting);
+      visited.add(starting);
 
-      while (!stack.isEmpty()) {
-          Vertex<Integer> current = stack.pop();
+      while (!queue.isEmpty()) {
+          Vertex<Integer> current = queue.remove();
 
-          if (visited.contains(current)) {
-              continue;
-          }
-
-          visited.add(current);
           result.add(current.data);
 
           for (Vertex<Integer> neighbor : current.neighbors) {
-              if (!visited.contains(neighbor)) {
-                  stack.push(neighbor);
+              if (visited.add(neighbor)) {
+                  queue.add(neighbor);
               }
           }
       }
@@ -174,6 +241,7 @@ public class Practice {
       Collections.sort(result);
       return result;
   }
+
 
 
 
@@ -223,7 +291,47 @@ public class Practice {
   // }
 
 
-  // Iterative DFS
+  // // Iterative DFS
+  // public static List<Integer> sortedReachable(
+  //         Map<Integer, Set<Integer>> graph, int starting) {
+
+  //     List<Integer> result = new ArrayList<>();
+
+  //     if (!graph.containsKey(starting)) {
+  //         return result;
+  //     }
+
+  //     Set<Integer> visited = new HashSet<>();
+  //     Deque<Integer> stack = new ArrayDeque<>();
+
+  //     stack.push(starting);
+
+  //     while (!stack.isEmpty()) {
+  //         int current = stack.pop();
+
+  //         if (visited.contains(current)) {
+  //             continue;
+  //         }
+
+  //         visited.add(current);
+  //         result.add(current);
+
+  //         for (int neighbor : graph.getOrDefault(
+  //                 current, Collections.emptySet())) {
+
+  //             if (!visited.contains(neighbor)) {
+  //                 stack.push(neighbor);
+  //             }
+  //         }
+  //     }
+
+  //     Collections.sort(result);
+  //     return result;
+  // }
+
+
+
+  // Iterative BFS
   public static List<Integer> sortedReachable(
           Map<Integer, Set<Integer>> graph, int starting) {
 
@@ -234,25 +342,21 @@ public class Practice {
       }
 
       Set<Integer> visited = new HashSet<>();
-      Deque<Integer> stack = new ArrayDeque<>();
+      Queue<Integer> queue = new ArrayDeque<>();
 
-      stack.push(starting);
+      queue.add(starting);
+      visited.add(starting);
 
-      while (!stack.isEmpty()) {
-          int current = stack.pop();
+      while (!queue.isEmpty()) {
+          int current = queue.remove();
 
-          if (visited.contains(current)) {
-              continue;
-          }
-
-          visited.add(current);
           result.add(current);
 
           for (int neighbor : graph.getOrDefault(
                   current, Collections.emptySet())) {
 
-              if (!visited.contains(neighbor)) {
-                  stack.push(neighbor);
+              if (visited.add(neighbor)) {
+                  queue.add(neighbor);
               }
           }
       }
@@ -260,6 +364,8 @@ public class Practice {
       Collections.sort(result);
       return result;
   }
+
+
 
 
 
@@ -317,46 +423,84 @@ public class Practice {
 
 
 
-  // Iterative DFS
+  // // Iterative DFS
+  // public static <T> boolean twoWay(Vertex<T> v1, Vertex<T> v2) {
+  //     if (v1 == null || v2 == null) {
+  //         return false;
+  //     }
+
+  //     return canReachIterative(v1, v2)
+  //         && canReachIterative(v2, v1);
+  // }
+
+  // private static <T> boolean canReachIterative(
+  //         Vertex<T> starting, Vertex<T> target) {
+
+  //     Set<Vertex<T>> visited = new HashSet<>();
+  //     Deque<Vertex<T>> stack = new ArrayDeque<>();
+
+  //     stack.push(starting);
+
+  //     while (!stack.isEmpty()) {
+  //         Vertex<T> current = stack.pop();
+
+  //         if (current == target) {
+  //             return true;
+  //         }
+
+  //         if (visited.contains(current)) {
+  //             continue;
+  //         }
+
+  //         visited.add(current);
+
+  //         for (Vertex<T> neighbor : current.neighbors) {
+  //             if (!visited.contains(neighbor)) {
+  //                 stack.push(neighbor);
+  //             }
+  //         }
+  //     }
+
+  //     return false;
+  // }
+
+
+  // Iterative BFS
   public static <T> boolean twoWay(Vertex<T> v1, Vertex<T> v2) {
       if (v1 == null || v2 == null) {
           return false;
       }
 
-      return canReachIterative(v1, v2)
-          && canReachIterative(v2, v1);
+      return canReachBFS(v1, v2)
+          && canReachBFS(v2, v1);
   }
 
-  private static <T> boolean canReachIterative(
+  private static <T> boolean canReachBFS(
           Vertex<T> starting, Vertex<T> target) {
 
       Set<Vertex<T>> visited = new HashSet<>();
-      Deque<Vertex<T>> stack = new ArrayDeque<>();
+      Queue<Vertex<T>> queue = new ArrayDeque<>();
 
-      stack.push(starting);
+      queue.add(starting);
+      visited.add(starting);
 
-      while (!stack.isEmpty()) {
-          Vertex<T> current = stack.pop();
+      while (!queue.isEmpty()) {
+          Vertex<T> current = queue.remove();
 
           if (current == target) {
               return true;
           }
 
-          if (visited.contains(current)) {
-              continue;
-          }
-
-          visited.add(current);
-
           for (Vertex<T> neighbor : current.neighbors) {
-              if (!visited.contains(neighbor)) {
-                  stack.push(neighbor);
+              if (visited.add(neighbor)) {
+                  queue.add(neighbor);
               }
           }
       }
 
       return false;
   }
+
 
 
 
@@ -411,7 +555,49 @@ public class Practice {
   // }
 
 
-  // Iterative DFS
+  // // Iterative DFS
+  // public static boolean positivePathExists(
+  //         Map<Integer, Set<Integer>> graph,
+  //         int starting, int ending) {
+
+  //     if (starting <= 0 || ending <= 0 ||
+  //         !graph.containsKey(starting) ||
+  //         !graph.containsKey(ending)) {
+  //         return false;
+  //     }
+
+  //     Set<Integer> visited = new HashSet<>();
+  //     Deque<Integer> stack = new ArrayDeque<>();
+
+  //     stack.push(starting);
+
+  //     while (!stack.isEmpty()) {
+  //         int current = stack.pop();
+
+  //         if (current <= 0 || visited.contains(current)) {
+  //             continue;
+  //         }
+
+  //         if (current == ending) {
+  //             return true;
+  //         }
+
+  //         visited.add(current);
+
+  //         for (int neighbor : graph.getOrDefault(
+  //                 current, Collections.emptySet())) {
+
+  //             if (neighbor > 0 && !visited.contains(neighbor)) {
+  //                 stack.push(neighbor);
+  //             }
+  //         }
+  //     }
+
+  //     return false;
+  // }
+
+
+  // Iterative BFS
   public static boolean positivePathExists(
           Map<Integer, Set<Integer>> graph,
           int starting, int ending) {
@@ -423,34 +609,31 @@ public class Practice {
       }
 
       Set<Integer> visited = new HashSet<>();
-      Deque<Integer> stack = new ArrayDeque<>();
+      Queue<Integer> queue = new ArrayDeque<>();
 
-      stack.push(starting);
+      queue.add(starting);
+      visited.add(starting);
 
-      while (!stack.isEmpty()) {
-          int current = stack.pop();
-
-          if (current <= 0 || visited.contains(current)) {
-              continue;
-          }
+      while (!queue.isEmpty()) {
+          int current = queue.remove();
 
           if (current == ending) {
               return true;
           }
 
-          visited.add(current);
-
           for (int neighbor : graph.getOrDefault(
                   current, Collections.emptySet())) {
 
-              if (neighbor > 0 && !visited.contains(neighbor)) {
-                  stack.push(neighbor);
+              if (neighbor > 0 && visited.add(neighbor)) {
+                  queue.add(neighbor);
               }
           }
       }
 
       return false;
   }
+
+
 
 
 
@@ -495,7 +678,45 @@ public class Practice {
   // }
 
 
-  // Iterative DFS
+  // // Iterative DFS
+  // public static boolean hasExtendedConnectionAtCompany(
+  //         Professional person, String companyName) {
+
+  //     if (person == null) {
+  //         return false;
+  //     }
+
+  //     Set<Professional> visited = new HashSet<>();
+  //     Deque<Professional> stack = new ArrayDeque<>();
+
+  //     stack.push(person);
+
+  //     while (!stack.isEmpty()) {
+  //         Professional current = stack.pop();
+
+  //         if (visited.contains(current)) {
+  //             continue;
+  //         }
+
+  //         if (Objects.equals(current.getCompany(), companyName)) {
+  //             return true;
+  //         }
+
+  //         visited.add(current);
+
+  //         for (Professional connection : current.getConnections()) {
+  //             if (!visited.contains(connection)) {
+  //                 stack.push(connection);
+  //             }
+  //         }
+  //     }
+
+  //     return false;
+  // }
+
+
+
+  // Iterative BFS
   public static boolean hasExtendedConnectionAtCompany(
           Professional person, String companyName) {
 
@@ -504,26 +725,21 @@ public class Practice {
       }
 
       Set<Professional> visited = new HashSet<>();
-      Deque<Professional> stack = new ArrayDeque<>();
+      Queue<Professional> queue = new ArrayDeque<>();
 
-      stack.push(person);
+      queue.add(person);
+      visited.add(person);
 
-      while (!stack.isEmpty()) {
-          Professional current = stack.pop();
-
-          if (visited.contains(current)) {
-              continue;
-          }
+      while (!queue.isEmpty()) {
+          Professional current = queue.remove();
 
           if (Objects.equals(current.getCompany(), companyName)) {
               return true;
           }
 
-          visited.add(current);
-
           for (Professional connection : current.getConnections()) {
-              if (!visited.contains(connection)) {
-                  stack.push(connection);
+              if (visited.add(connection)) {
+                  queue.add(connection);
               }
           }
       }
@@ -634,19 +850,49 @@ public class Practice {
   // }
 
 
-  // Iterative DFS
+  // // Iterative DFS
+  // public static List<int[]> nextMoves(
+  //         char[][] board, int[] current, int[][] directions) {
+
+  //     List<int[]> moves = new ArrayList<>();
+  //     Deque<int[]> stack = new ArrayDeque<>();
+
+  //     for (int[] direction : directions) {
+  //         stack.push(direction);
+  //     }
+
+  //     while (!stack.isEmpty()) {
+  //         int[] direction = stack.pop();
+
+  //         int row = current[0] + direction[0];
+  //         int col = current[1] + direction[1];
+
+  //         if (row >= 0 && row < board.length &&
+  //             col >= 0 && col < board[0].length &&
+  //             board[row][col] != 'X') {
+
+  //             moves.add(new int[]{row, col});
+  //         }
+  //     }
+
+  //     return moves;
+  // }
+
+
+
+  // Iterative BFS
   public static List<int[]> nextMoves(
           char[][] board, int[] current, int[][] directions) {
 
       List<int[]> moves = new ArrayList<>();
-      Deque<int[]> stack = new ArrayDeque<>();
+      Queue<int[]> queue = new ArrayDeque<>();
 
       for (int[] direction : directions) {
-          stack.push(direction);
+          queue.add(direction);
       }
 
-      while (!stack.isEmpty()) {
-          int[] direction = stack.pop();
+      while (!queue.isEmpty()) {
+          int[] direction = queue.remove();
 
           int row = current[0] + direction[0];
           int col = current[1] + direction[1];
@@ -711,32 +957,63 @@ public class Practice {
 
 
 
-  // Iterative DFS
+  // // Iterative DFS
+  // public static int minWordLength(Vertex<String> starting) {
+  //     if (starting == null) {
+  //         return 0;
+  //     }
+
+  //     Set<Vertex<String>> visited = new HashSet<>();
+  //     Deque<Vertex<String>> stack = new ArrayDeque<>();
+
+  //     stack.push(starting);
+  //     int min = Integer.MAX_VALUE;
+
+  //     while (!stack.isEmpty()) {
+  //         Vertex<String> current = stack.pop();
+
+  //         if (visited.contains(current)) {
+  //             continue;
+  //         }
+
+  //         visited.add(current);
+
+  //         min = Math.min(min, current.data.length());
+
+  //         for (Vertex<String> neighbor : current.neighbors) {
+  //             if (!visited.contains(neighbor)) {
+  //                 stack.push(neighbor);
+  //             }
+  //         }
+  //     }
+
+  //     return min;
+  // }
+
+
+
+  // Iterative BFS
   public static int minWordLength(Vertex<String> starting) {
       if (starting == null) {
           return 0;
       }
 
       Set<Vertex<String>> visited = new HashSet<>();
-      Deque<Vertex<String>> stack = new ArrayDeque<>();
+      Queue<Vertex<String>> queue = new ArrayDeque<>();
 
-      stack.push(starting);
+      queue.add(starting);
+      visited.add(starting);
+
       int min = Integer.MAX_VALUE;
 
-      while (!stack.isEmpty()) {
-          Vertex<String> current = stack.pop();
-
-          if (visited.contains(current)) {
-              continue;
-          }
-
-          visited.add(current);
+      while (!queue.isEmpty()) {
+          Vertex<String> current = queue.remove();
 
           min = Math.min(min, current.data.length());
 
           for (Vertex<String> neighbor : current.neighbors) {
-              if (!visited.contains(neighbor)) {
-                  stack.push(neighbor);
+              if (visited.add(neighbor)) {
+                  queue.add(neighbor);
               }
           }
       }
